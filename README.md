@@ -11,7 +11,7 @@ Aplikacja do nauki **algorytmiki** z grywalizacją i kapibarą Kapi – pod egza
 | **Java** | IntelliJ IDEA | interpreter KapiJava w przeglądarce |
 | **Python** | PyCharm | prawdziwy CPython (Pyodide) |
 
-Każdy kurs ma **18 działów, 58 lekcji i 699 zadań**, wszystkie działy są odblokowane od początku.
+Każdy kurs ma **18 działów, 58 lekcji i 701 zadań**, wszystkie działy są odblokowane od początku.
 
 Siostrzane aplikacje: **KapiPasta - Python**, **KapiPasta - C#**, **KapiPasta - WPF**, **KapiPasta - Django**, **KapiPasta - React**, **KapiPasta - Testy jednostkowe** (ta sama kapibara, ten sam system XP, odznak, ocen i panelu nauczyciela).
 
@@ -38,7 +38,9 @@ To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce
 - **Klimaty grywalizacji:** 🎫 Sprzedawca biletów, 🧭 Odkrywca, 🏊 Pływak – nazwy działów, poziomów, strój Kapi, dekoracje.
 - **Wygląd IDE zależny od języka**, jasny/ciemny motyw, PL | EN.
 - **Plac zabaw:** własny kod w wybranym języku z danymi wejściowymi oraz **animacja dowolnego algorytmu z kursu na własnych danych**.
-- **Laboratorium grafów i automatów 🧪:** w lekcjach o grafach przyciski otwierają wbudowany **KapiSimGraph** z gotowym przykładem (BFS/DFS, Dijkstra na mapie Polski, A*, Prim, Kruskal, sortowanie topologiczne, kolorowanie, Euler, maksymalny przepływ, Floyd–Warshall, automaty DFA/NFA, maszyna Turinga). Uczeń może zmieniać graf i krokować algorytm; laboratorium nie nadpisuje jego własnych projektów. Działa też w wersji jednoplikowej (`dist/`), bo KapiSimGraph jest do niej dołączony.
+- **Laboratoria 🧪:** przyciski w teorii otwierają wbudowany symulator z gotowym przykładem. Uczeń może go zmieniać, a laboratorium nie nadpisuje jego własnych projektów. Oba symulatory są dołączone także do wersji jednoplikowej (`dist/`).
+  - **KapiSimGraph** (lekcje o grafach): BFS/DFS, Dijkstra na mapie Polski, A*, Prim, Kruskal, sortowanie topologiczne, kolorowanie, Euler, maksymalny przepływ, Floyd–Warshall, automaty DFA/NFA, maszyna Turinga.
+  - **KapiSimLogic** (warunki złożone i systemy liczbowe): spójniki i, lub, nie jako bramki logiczne, rok przestępny jako układ z tabelą prawdy, półsumator i sumator liczb 4-bitowych.
 - **Postęp i nauczyciel:** zakodowany plik postępu (osobny dla każdego kursu), panel nauczyciela z PIN-em, tabelą klasy, oceną działów, eksportem CSV i weryfikacją rozwiązań. Statystyki uczciwości: czas poza aplikacją, kopiowanie i wklejanie tekstu spoza aplikacji, użycia prawego przycisku myszy.
 
 ### Działy
@@ -91,7 +93,8 @@ Wymagania do budowania: Node.js 22 i Python 3.
 - A. B. Kahn, „Topological sorting of large networks”, *CACM* 5(11), 1962.
 - J. Edmonds, R. M. Karp, „Theoretical improvements in algorithmic efficiency for network flow problems”, *JACM* 19(2), 1972.
 - CKE, informator i arkusze egzaminu zawodowego INF.04 (zakres materiału).
-- Laboratorium: [KapiSimGraph](https://github.com/thecappiestsoft/KapiSimGraph) (MIT) – jego README ma pełną bibliografię.
+- M. M. Mano, C. R. Kime, *Logic and Computer Design Fundamentals*, Pearson (bramki, prawa De Morgana, sumatory).
+- Laboratoria: [KapiSimGraph](https://github.com/thecappiestsoft/KapiSimGraph) i [KapiSimLogic](https://github.com/thecappiestsoft/KapiSimLogic) (MIT) – ich README mają pełne bibliografie.
 
 ## Licencja
 

@@ -122,18 +122,26 @@ ${EXAM('a common mistake: in code comparison is <code>==</code>, a single <code>
     LES('sr-zlozone', T('Warunki złożone: max z 3, rok przestępny, trójkąt', 'Compound conditions: max of 3, leap year, triangle'), {
       theory: T(`<p>Warunki łączymy spójnikami logicznymi:</p>
 ${TABLE(['Spójnik', 'Pseudokod', 'C++ / C# / Java', 'Python', 'Prawdziwy, gdy…'], [['koniunkcja', 'i', '&&', 'and', 'oba warunki są prawdziwe'], ['alternatywa', 'lub', '||', 'or', 'co najmniej jeden jest prawdziwy'], ['negacja', 'nie', '!', 'not', 'warunek jest fałszywy']])}
+<p>Komputer liczy te spójniki dosłownie – w procesorze są do tego <b>bramki logiczne</b> AND, OR i NOT. Zobacz je w laboratorium: klikaj przełączniki a i b i patrz, kiedy zapala się dioda.</p>
+${LABS(LAB('', 'Spójniki jako bramki logiczne', 'i, lub, nie', { app: 'logic', expr: 'i=a ORAZ b;lub=a LUB b;nie=NIE a', title: 'Spójniki logiczne' }))}
 <p>Przykład: rok jest <b>przestępny</b>, gdy dzieli się przez 4 i nie dzieli przez 100, albo dzieli się przez 400. Można to zapisać jednym warunkiem złożonym albo kilkoma rombami jeden po drugim (<b>zagnieżdżenie</b>):</p>
 ${REPR(PRZEST, { fn: 'przestepny' })}
+${LABS(LAB('', 'Rok przestępny jako układ bramek', 'tabela prawdy', { app: 'logic', expr: 'przestepny=(p4 ORAZ NIE p100) LUB p400', title: 'Rok przestępny', note: 'p4 – rok dzieli się przez 4\np100 – dzieli się przez 100\np400 – dzieli się przez 400', tab: 'table' }))}
 <p>Największa z trzech liczb – „kandydat” m i dwa porównania:</p>
 ${REPR(MAX3, { fn: 'maks3' })}
-${TIP('Trójkąt o bokach a, b, c istnieje, gdy każdy bok jest krótszy od sumy dwóch pozostałych: a + b > c i a + c > b i b + c > a.')}`,
+${TIP('Trójkąt o bokach a, b, c istnieje, gdy każdy bok jest krótszy od sumy dwóch pozostałych: a + b > c i a + c > b i b + c > a.')}
+${TIP('Prawa De Morgana: <code>nie (a i b)</code> to to samo co <code>nie a lub nie b</code>, a <code>nie (a lub b)</code> to <code>nie a i nie b</code>. Przydają się, gdy chcesz odwrócić warunek.')}`,
       `<p>Conditions are joined with logical connectives:</p>
 ${TABLE(['Connective', 'Pseudocode', 'C++ / C# / Java', 'Python', 'True when…'], [['conjunction', 'and', '&&', 'and', 'both conditions are true'], ['disjunction', 'or', '||', 'or', 'at least one is true'], ['negation', 'not', '!', 'not', 'the condition is false']])}
+<p>A computer evaluates these connectives literally – the processor has <b>logic gates</b> AND, OR and NOT for them. See them in the lab: click switches a and b and watch when the LED lights up.</p>
+${LABS(LAB('', 'Connectives as logic gates', 'and, or, not', { app: 'logic', expr: 'and=a AND b;or=a OR b;not=NOT a', title: 'Logical connectives' }))}
 <p>Example: a year is a <b>leap year</b> when it divides by 4 and not by 100, or divides by 400. It can be written as one compound condition or as several diamonds one after another (<b>nesting</b>):</p>
 ${REPR(PRZEST, { fn: 'przestepny' })}
+${LABS(LAB('', 'A leap year as a gate circuit', 'truth table', { app: 'logic', expr: 'leap=(d4 AND NOT d100) OR d400', title: 'Leap year', note: 'd4 – the year divides by 4\nd100 – divides by 100\nd400 – divides by 400', tab: 'table' }))}
 <p>The largest of three numbers – a “candidate” m and two comparisons:</p>
 ${REPR(MAX3, { fn: 'maks3' })}
-${TIP('A triangle with sides a, b, c exists when each side is shorter than the sum of the other two: a + b > c and a + c > b and b + c > a.')}`),
+${TIP('A triangle with sides a, b, c exists when each side is shorter than the sum of the other two: a + b > c and a + c > b and b + c > a.')}
+${TIP('De Morgan’s laws: <code>not (a and b)</code> is the same as <code>not a or not b</code>, and <code>not (a or b)</code> is <code>not a and not b</code>. Handy when you need to reverse a condition.')}`),
       ex: [
         EX(PRZEST + `
 
@@ -147,6 +155,7 @@ main
       ],
       tasks: [
         QZ(1, T('Kiedy warunek <code>a > 0 i b > 0</code> jest prawdziwy?', 'When is <code>a > 0 and b > 0</code> true?'), [T('gdy obie liczby są dodatnie', 'when both numbers are positive'), T('gdy choć jedna jest dodatnia', 'when at least one is positive'), T('gdy obie są ujemne', 'when both are negative'), T('zawsze', 'always')], T('Koniunkcja („i”) wymaga obu warunków.', 'Conjunction (“and”) needs both.')),
+        QZ(2, T('Który warunek jest równoważny <code>nie (a i b)</code>?', 'Which condition is equivalent to <code>not (a and b)</code>?'), [T('nie a lub nie b', 'not a or not b'), T('nie a i nie b', 'not a and not b'), T('a lub b', 'a or b'), T('nie a i b', 'not a and b')], T('Prawo De Morgana: negacja koniunkcji to alternatywa negacji. Sprawdź w laboratorium, budując oba układy.', 'De Morgan’s law: the negation of a conjunction is the disjunction of the negations. Check it in the lab by building both circuits.')),
         QZ(2, T('Jak w C#, Javie i C++ zapisuje się „lub”?', 'How is “or” written in C#, Java and C++?'), ['||', '&&', 'or', '|'], T('|| to alternatywa logiczna.', '|| is the logical or.')),
         QZ(2, T('Który rok jest przestępny?', 'Which year is a leap year?'), ['2000', '1900', '2100', '2023'], T('2000 dzieli się przez 400.', '2000 divides by 400.')),
         VAL(1, MAX3, ['maks3', 4, 9, 6], ['4', '6', '19'], T('Największa z 4, 9, 6 to 9.', 'The largest of 4, 9, 6 is 9.'), { show: 'flow' }),

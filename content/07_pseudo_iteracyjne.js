@@ -174,12 +174,16 @@ ${REPR(DEC2BIN, { fn: 'na_binarny' })}
 <p>Zamiana w drugą stronę to <b>schemat Hornera</b>: wynik ← wynik · p + kolejna cyfra. Ten sam schemat szybko liczy wartość wielomianu: 2x³ + 3x² − x + 5 = ((2x + 3)x − 1)x + 5.</p>
 ${REPR(HORNER, { fn: 'horner' })}
 ${TABLE(['System', 'Podstawa', 'Cyfry', '13 zapisane'], [['dwójkowy', '2', '0, 1', '1101'], ['ósemkowy', '8', '0–7', '15'], ['dziesiętny', '10', '0–9', '13'], ['szesnastkowy', '16', '0–9, A–F', 'D']])}
+<p>Komputer liczy w systemie dwójkowym, bo bit to tylko prąd albo jego brak. Dodawanie robi <b>sumator</b> zbudowany z bramek logicznych: półsumator dodaje dwa bity (suma = a XOR b, przeniesienie = a AND b), a sumatory pełne połączone łańcuchem dodają całe liczby – dokładnie tak, jak dodajesz pisemnie.</p>
+${LABS(LAB('half', 'Półsumator', 'dwa bity', { app: 'logic', tab: 'table' }), LAB('add4', 'Sumator liczb 4-bitowych', 'jak procesor dodaje', { app: 'logic' }))}
 ${TIP('Liczby ujemne w komputerze zapisuje się w kodzie U2: −1 na 8 bitach to 11111111. W zapisie znak-moduł pierwszy bit to znak: −1 = 10000001.')}`,
       `<p>Converting a decimal number to base p: divide by p, write down the <b>remainder</b> (the next digit from the end) and repeat with the <b>quotient</b> until zero.</p>
 ${REPR(DEC2BIN, { fn: 'na_binarny' })}
 <p>The other way round is <b>Horner’s scheme</b>: result ← result · p + the next digit. The same scheme quickly evaluates a polynomial: 2x³ + 3x² − x + 5 = ((2x + 3)x − 1)x + 5.</p>
 ${REPR(HORNER, { fn: 'horner' })}
 ${TABLE(['System', 'Base', 'Digits', '13 written'], [['binary', '2', '0, 1', '1101'], ['octal', '8', '0–7', '15'], ['decimal', '10', '0–9', '13'], ['hexadecimal', '16', '0–9, A–F', 'D']])}
+<p>Computers count in binary because a bit is just current or no current. Addition is done by an <b>adder</b> built from logic gates: a half adder adds two bits (sum = a XOR b, carry = a AND b), and full adders chained together add whole numbers – exactly like column addition on paper.</p>
+${LABS(LAB('half', 'Half adder', 'two bits', { app: 'logic', tab: 'table' }), LAB('add4', '4-bit number adder', 'how a CPU adds', { app: 'logic' }))}
 ${TIP('Computers store negative numbers in two’s complement: −1 on 8 bits is 11111111. In sign-magnitude the first bit is the sign: −1 = 10000001.')}`),
       ex: [
         EX(DEC2BIN + `
@@ -193,6 +197,7 @@ main
     print(horner(a, 2))`, { fn: 'horner', tab: 'pseudo', cap: T('W(2) dla 2x³ + 3x² − x + 5 – tylko 3 mnożenia.', 'W(2) for 2x³ + 3x² − x + 5 – only 3 multiplications.') }),
       ],
       tasks: [
+        QZ(2, T('Półsumator dodaje bity a = 1 i b = 1. Co pokaże na wyjściach?', 'A half adder adds bits a = 1 and b = 1. What are its outputs?'), [T('suma 0, przeniesienie 1', 'sum 0, carry 1'), T('suma 1, przeniesienie 0', 'sum 1, carry 0'), T('suma 1, przeniesienie 1', 'sum 1, carry 1'), T('suma 2, przeniesienie 0', 'sum 2, carry 0')], T('1 + 1 = 10₂: suma (a XOR b) to 0, przeniesienie (a AND b) to 1.', '1 + 1 = 10₂: the sum (a XOR b) is 0 and the carry (a AND b) is 1.')),
         QZ(1, T('Ile to dziesiętnie <code>1011</code>₂?', 'What is <code>1011</code>₂ in decimal?'), ['11', '13', '1011', '9'], T('8 + 0 + 2 + 1 = 11.', '8 + 0 + 2 + 1 = 11.')),
         QZ(1, T('Jaką cyfrę szesnastkową oznacza dziesiętne 14?', 'Which hex digit stands for decimal 14?'), ['E', 'D', 'F', '14'], T('A = 10, B = 11, …, E = 14.', 'A = 10, B = 11, …, E = 14.')),
         QZ(2, T('Jak zapisać −1 w kodzie U2 na 8 bitach?', 'How is −1 written in two’s complement on 8 bits?'), ['11111111', '10000001', '00000001', '01111111'], T('W U2 −1 to same jedynki.', 'In two’s complement −1 is all ones.')),
