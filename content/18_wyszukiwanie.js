@@ -442,19 +442,25 @@ main
       theory: T(`<p><b>Graf</b> to wierzchołki połączone krawędziami. Zapisujemy go <b>macierzą sąsiedztwa</b>: g[v][u] = 1 (albo waga krawędzi), 0 = brak krawędzi.</p>
 <p><b>BFS</b> (przeszukiwanie wszerz) odwiedza wierzchołki warstwami: najpierw sąsiadów startu, potem ich sąsiadów… Używa <b>kolejki</b> i wyznacza najmniejszą liczbę krawędzi do każdego wierzchołka. <b>DFS</b> (w głąb) poznaliśmy przy rekurencji – używa stosu.</p>
 ${REPR(BFS, { fn: 'bfs', only: ['code', 'pseudo'] })}
+${LABS(LAB('bfs', 'BFS krok po kroku', 'kolejka na żywo'), LAB('bfs', 'DFS na tym samym grafie', 'stos wywołań', { algo: 'dfs' }))}
 <p><b>Algorytm Dijkstry</b>: najkrótsze drogi z wierzchołka s w grafie o <b>nieujemnych</b> wagach. Za każdym razem bierzemy nieprzetworzony wierzchołek o najmniejszej odległości i poprawiamy (<i>relaksujemy</i>) odległości jego sąsiadów. O(n²) w tej wersji.</p>
 ${REPR(DIJKSTRA, { fn: 'dijkstra', only: ['code', 'pseudo'] })}
+${LABS(LAB('cities', 'Dijkstra na mapie Polski', 'Szczecin → Lublin'), LAB('astar', 'A* – szybciej do celu', 'z podpowiedzią h'))}
 <p><b>Minimalne drzewo rozpinające</b> łączy wszystkie wierzchołki krawędziami o najmniejszej łącznej wadze (np. najtańsza sieć kabli). <b>Prim</b>: rozbudowuj drzewo zawsze najtańszą krawędzią wychodzącą z drzewa. <b>Kruskal</b>: sortuj krawędzie od najlżejszej i dodawaj te, które nie tworzą cyklu.</p>
 ${REPR(PRIM, { fn: 'prim', only: ['code', 'pseudo'] })}
+${LABS(LAB('mst', 'Prim krok po kroku', 'sieć światłowodów', { algo: 'prim', src: 'A' }), LAB('mst', 'Kruskal krok po kroku', 'zbiory rozłączne'))}
 <p><b>Drzewo BST</b>: w lewym poddrzewie klucze mniejsze, w prawym większe lub równe. Wyszukiwanie i wstawianie schodzi od korzenia – średnio O(log n).</p>
 ${REPR(BST, { fn: 'szukaj_bst', only: ['code', 'pseudo'] })}`,
       `<p>A <b>graph</b> is vertices joined by edges. We store it as an <b>adjacency matrix</b>: g[v][u] = 1 (or the edge weight), 0 = no edge.</p>
 <p><b>BFS</b> (breadth-first search) visits vertices in layers: first the start’s neighbours, then theirs… It uses a <b>queue</b> and finds the fewest edges to each vertex. <b>DFS</b> (depth-first) we met with recursion – it uses a stack.</p>
 ${REPR(BFS, { fn: 'bfs', only: ['code', 'pseudo'] })}
+${LABS(LAB('bfs', 'BFS step by step', 'live queue'), LAB('bfs', 'DFS on the same graph', 'call stack', { algo: 'dfs' }))}
 <p><b>Dijkstra’s algorithm</b>: shortest paths from s in a graph with <b>non-negative</b> weights. Each time take the unprocessed vertex with the smallest distance and improve (<i>relax</i>) its neighbours’ distances. O(n²) in this version.</p>
 ${REPR(DIJKSTRA, { fn: 'dijkstra', only: ['code', 'pseudo'] })}
+${LABS(LAB('cities', 'Dijkstra on a map of Poland', 'Szczecin → Lublin'), LAB('astar', 'A* – faster to the goal', 'with a hint h'))}
 <p>A <b>minimum spanning tree</b> joins all vertices with edges of the smallest total weight (e.g. the cheapest cable network). <b>Prim</b>: grow the tree always with the cheapest edge leaving it. <b>Kruskal</b>: sort edges from the lightest and add those that do not form a cycle.</p>
 ${REPR(PRIM, { fn: 'prim', only: ['code', 'pseudo'] })}
+${LABS(LAB('mst', 'Prim step by step', 'fibre network', { algo: 'prim', src: 'A' }), LAB('mst', 'Kruskal step by step', 'disjoint sets'))}
 <p>A <b>BST</b>: keys in the left subtree are smaller, in the right greater or equal. Search and insertion go down from the root – on average O(log n).</p>
 ${REPR(BST, { fn: 'szukaj_bst', only: ['code', 'pseudo'] })}`),
       ex: [
@@ -594,6 +600,60 @@ main
     for i from 0 to len(odl) - 1
         write(str(odl[i]) + " ")
     print()`, '                odl[u] = odl[v] + 1', '                odl[u] = odl[u] + 1', T('Sąsiad jest o jedną krawędź dalej od v, a nie od swojej starej wartości (−1).', 'A neighbour is one edge further than v, not than its own old value (−1).')),
+      ],
+    }),
+    LES('wy-lab', T('Laboratorium: więcej algorytmów grafowych i automaty', 'Lab: more graph algorithms and automata'), {
+      theory: T(`<p>W <b>laboratorium KapiSimGraph</b> rysujesz graf myszą, wybierasz algorytm i oglądasz go krok po kroku. Widać podświetlony wiersz pseudokodu, zawartość kolejki, stosu albo tablicy odległości i kolory na rysunku: <b>pomarańczowy</b> – przetwarzany, <b>niebieski</b> – w kolejce, <b>zielony</b> – gotowy, <b>złoty</b> – znaleziona droga. Kliknij przycisk 🧪, zmieniaj graf i sprawdzaj, co się stanie.</p>
+<h3>Kolejność i kolory</h3>
+<p><b>Sortowanie topologiczne</b> ustawia zadania tak, by każde było po wszystkich, od których zależy (plan nauki, kolejność kompilacji). Algorytm Kahna zaczyna od wierzchołków, do których nie wchodzi żadna strzałka, i „zdejmuje” je po kolei. Jeśli zostaną wierzchołki – graf ma cykl i kolejności nie ma.</p>
+${LABS(LAB('topo', 'Plan nauki programowania', 'sortowanie topologiczne'))}
+<p><b>Kolorowanie grafu</b>: sąsiednie wierzchołki muszą mieć różne kolory (np. egzaminy tej samej klasy w różnych terminach). Metoda zachłanna (Welsh–Powell) bierze wierzchołki od największego stopnia i daje każdemu najmniejszy wolny kolor – szybko, ale nie zawsze optymalnie.</p>
+${LABS(LAB('color', 'Plan egzaminów bez konfliktów', 'kolorowanie'), LAB('color', 'Czy ten graf jest dwudzielny?', 'BFS dwoma kolorami', { algo: 'bip' }))}
+<p><b>Droga Eulera</b> przechodzi każdą krawędź dokładnie raz („rysowanie bez odrywania ołówka”). W grafie spójnym istnieje, gdy wierzchołków o nieparzystym stopniu jest 0 (wtedy to cykl) albo 2 (zaczynamy w jednym z nich).</p>
+${LABS(LAB('euler', 'Domek jednym pociągnięciem', 'algorytm Hierholzera'))}
+<h3>Drogi i sieci</h3>
+<p><b>A*</b> działa jak Dijkstra, ale wybiera wierzchołek o najmniejszym <code>f = g + h</code>: g to przebyta droga, a h – oszacowanie drogi do celu (np. odległość w linii prostej). Sprawdza zwykle dużo mniej wierzchołków. <b>Floyd–Warshall</b> liczy najkrótsze drogi między <b>każdą parą</b> wierzchołków w O(n³), a <b>Bellman–Ford</b> radzi sobie z ujemnymi wagami i wykrywa ujemne cykle.</p>
+${LABS(LAB('astar', 'Robot w magazynie', 'A*'), LAB('cities', 'Macierz odległości między miastami', 'Floyd–Warshall', { algo: 'floyd' }))}
+<p><b>Maksymalny przepływ</b>: ile wody da się przesłać rurami ze źródła S do ujścia T, gdy wagi to przepustowości? Algorytm Edmondsa–Karpa szuka BFS-em ścieżek z wolnym miejscem i je „napełnia”. Na końcu widać <b>minimalny przekrój</b> – najwęższe miejsce sieci.</p>
+${LABS(LAB('flow', 'Wodociąg', 'maksymalny przepływ'))}
+<h3>Automaty skończone</h3>
+<p><b>Automat skończony (DFA)</b> czyta słowo znak po znaku i zmienia <b>stan</b> według tabeli przejść. Ma stan początkowy (strzałka) i stany akceptujące (podwójne kółko). Słowo jest <b>akceptowane</b>, gdy po przeczytaniu całego automat jest w stanie akceptującym. Taki automat „pamięta” tylko to, w którym stanie jest – np. czy jedynek było parzyście czy nieparzyście albo jaka jest reszta z dzielenia przez 3.</p>
+${LABS(LAB('even1', 'Parzysta liczba jedynek', 'DFA'), LAB('div3', 'Podzielność przez 3', 'liczby dwójkowe'), LAB('coffee', 'Automat z kawą', 'monety 1 i 2 zł'))}
+<p><b>NFA</b> (niedeterministyczny) może mieć kilka przejść z tym samym symbolem albo przejścia ε (bez czytania). Jest „w wielu stanach naraz”. Każdy NFA da się zamienić na DFA <b>konstrukcją podzbiorów</b> (stan DFA = zbiór stanów NFA), a DFA – <b>zminimalizować</b>. <b>Wyrażenia regularne</b> (np. <code>(a|b)*abb</code>) opisują dokładnie te języki, które rozpoznają automaty skończone.</p>
+${LABS(LAB('endab', 'Słowa kończące się na „ab”', 'NFA → DFA', { tab: 'trans' }))}
+<p><b>Maszyna Turinga</b> to automat z nieskończoną <b>taśmą</b>: czyta symbol pod głowicą, pisze nowy, przesuwa głowicę w lewo lub w prawo i zmienia stan. To matematyczny model każdego komputera – to, czego nie zrobi maszyna Turinga, nie zrobi żaden program.</p>
+${LABS(LAB('tminc', 'Dodawanie jedynki w systemie dwójkowym', 'maszyna Turinga'), LAB('tmpal', 'Czy słowo jest palindromem?', 'maszyna Turinga'))}`,
+      `<p>In the <b>KapiSimGraph lab</b> you draw a graph with the mouse, pick an algorithm and watch it step by step: the highlighted pseudocode line, the queue, stack or distance table, and colours on the drawing: <b>orange</b> – processing, <b>blue</b> – queued, <b>green</b> – done, <b>gold</b> – the path found. Click a 🧪 button, change the graph and see what happens.</p>
+<h3>Order and colours</h3>
+<p><b>Topological sort</b> orders tasks so each comes after everything it depends on (a study plan, a build order). Kahn’s algorithm starts from vertices with no incoming arrows and “removes” them one by one. If vertices remain, the graph has a cycle and no order exists.</p>
+${LABS(LAB('topo', 'Programming study plan', 'topological sort'))}
+<p><b>Graph colouring</b>: adjacent vertices must get different colours (e.g. exams of one class in different slots). The greedy method (Welsh–Powell) takes vertices from the highest degree and gives each the smallest free colour – fast, but not always optimal.</p>
+${LABS(LAB('color', 'A clash-free exam timetable', 'colouring'), LAB('color', 'Is this graph bipartite?', 'BFS with two colours', { algo: 'bip' }))}
+<p>An <b>Euler path</b> uses every edge exactly once (“drawing without lifting the pencil”). A connected graph has one when 0 vertices have odd degree (then it is a cycle) or 2 (start at one of them).</p>
+${LABS(LAB('euler', 'A house in one stroke', 'Hierholzer’s algorithm'))}
+<h3>Paths and networks</h3>
+<p><b>A*</b> works like Dijkstra but picks the vertex with the smallest <code>f = g + h</code>: g is the distance so far, h an estimate of the rest (e.g. straight-line distance). It usually checks far fewer vertices. <b>Floyd–Warshall</b> finds shortest paths between <b>every pair</b> in O(n³), and <b>Bellman–Ford</b> handles negative weights and detects negative cycles.</p>
+${LABS(LAB('astar', 'A warehouse robot', 'A*'), LAB('cities', 'Distance matrix between cities', 'Floyd–Warshall', { algo: 'floyd' }))}
+<p><b>Maximum flow</b>: how much water can flow from source S to sink T when weights are pipe capacities? Edmonds–Karp finds paths with spare capacity by BFS and “fills” them. At the end you see the <b>minimum cut</b> – the narrowest part of the network.</p>
+${LABS(LAB('flow', 'A water network', 'maximum flow'))}
+<h3>Finite automata</h3>
+<p>A <b>finite automaton (DFA)</b> reads a word symbol by symbol and changes its <b>state</b> according to a transition table. It has a start state (arrow) and accepting states (double circle). A word is <b>accepted</b> when, after reading all of it, the automaton is in an accepting state. It “remembers” only its state – e.g. whether the number of 1s was even or odd, or the remainder modulo 3.</p>
+${LABS(LAB('even1', 'Even number of 1s', 'DFA'), LAB('div3', 'Divisible by 3', 'binary numbers'), LAB('coffee', 'A coffee machine', 'coins 1 and 2'))}
+<p>An <b>NFA</b> (nondeterministic) may have several transitions on one symbol or ε-moves (without reading). It is “in many states at once”. Every NFA can be turned into a DFA by the <b>subset construction</b> (a DFA state = a set of NFA states), and a DFA can be <b>minimised</b>. <b>Regular expressions</b> (e.g. <code>(a|b)*abb</code>) describe exactly the languages finite automata recognise.</p>
+${LABS(LAB('endab', 'Words ending in “ab”', 'NFA → DFA', { tab: 'trans' }))}
+<p>A <b>Turing machine</b> is an automaton with an infinite <b>tape</b>: it reads the symbol under the head, writes a new one, moves the head left or right and changes state. It is the mathematical model of every computer – what a Turing machine cannot do, no program can.</p>
+${LABS(LAB('tminc', 'Adding one in binary', 'Turing machine'), LAB('tmpal', 'Is the word a palindrome?', 'Turing machine'))}`),
+      tasks: [
+        QZ(1, T('Od których wierzchołków algorytm Kahna zaczyna sortowanie topologiczne?', 'Which vertices does Kahn’s algorithm start topological sorting from?'), [T('od tych, do których nie wchodzi żadna strzałka', 'those with no incoming arrows'), T('od tych, z których nie wychodzi żadna strzałka', 'those with no outgoing arrows'), T('od wierzchołka o największym stopniu', 'the vertex of the highest degree'), T('od dowolnego – kolejność nie ma znaczenia', 'any – the order does not matter')], T('Wierzchołek bez poprzedników (stopień wejściowy 0) może być pierwszy, bo na nic nie czeka.', 'A vertex with no predecessors (in-degree 0) can go first – it waits for nothing.')),
+        QZ(2, T('Kiedy spójny graf nieskierowany ma drogę Eulera?', 'When does a connected undirected graph have an Euler path?'), [T('gdy ma 0 albo 2 wierzchołki o nieparzystym stopniu', 'when it has 0 or 2 vertices of odd degree'), T('gdy wszystkie wierzchołki mają stopień 2', 'when all vertices have degree 2'), T('gdy jest drzewem', 'when it is a tree'), T('zawsze, gdy jest spójny', 'whenever it is connected')], T('Każde „przejście przez” wierzchołek zużywa 2 krawędzie, więc nieparzysty stopień mogą mieć tylko początek i koniec drogi.', 'Each pass through a vertex uses 2 edges, so only the start and the end may have odd degree.')),
+        QZ(2, T('Ile najmniej kolorów potrzeba do pokolorowania cyklu o 5 wierzchołkach?', 'What is the fewest colours needed for a cycle of 5 vertices?'), ['3', '2', '5', '4'], T('Cykl o nieparzystej długości nie jest dwudzielny, więc 2 kolory nie wystarczą; 3 wystarczą zawsze.', 'An odd cycle is not bipartite, so 2 colours are not enough; 3 always suffice.')),
+        QZ(2, T('Czym A* różni się od algorytmu Dijkstry?', 'How does A* differ from Dijkstra?'), [T('wybiera wierzchołek o najmniejszym g + h, gdzie h szacuje drogę do celu', 'it picks the vertex with the smallest g + h, where h estimates the distance to the goal'), T('działa także dla ujemnych wag', 'it also works with negative weights'), T('zawsze sprawdza wszystkie wierzchołki', 'it always checks every vertex'), T('używa stosu zamiast kolejki', 'it uses a stack instead of a queue')], T('Heurystyka h kieruje poszukiwania w stronę celu, więc zwykle przetwarzanych jest mniej wierzchołków.', 'The heuristic h steers the search towards the goal, so fewer vertices are usually processed.')),
+        QZ(2, T('Jaka jest złożoność algorytmu Floyda–Warshalla dla n wierzchołków?', 'What is the complexity of Floyd–Warshall for n vertices?'), ['O(n³)', 'O(n²)', 'O(n log n)', 'O(2ⁿ)'], T('Trzy zagnieżdżone pętle: po k, po i i po j.', 'Three nested loops: over k, i and j.')),
+        QZ(1, T('Automat ma dwa stany: „parzyście” (początkowy i akceptujący) i „nieparzyście”; jedynka zmienia stan, zero nie. Które słowo zaakceptuje?', 'An automaton has two states: “even” (start and accepting) and “odd”; a 1 switches the state, a 0 does not. Which word does it accept?'), ['1001', '1', '111', '10'], T('Słowo 1001 ma dwie jedynki – parzyście, więc automat kończy w stanie akceptującym.', '1001 has two 1s – an even number, so it ends in the accepting state.')),
+        QZ(3, T('NFA ma 4 stany. Ile najwyżej stanów może mieć DFA zbudowany z niego konstrukcją podzbiorów?', 'An NFA has 4 states. At most how many states can the DFA built by the subset construction have?'), ['16', '4', '8', '24'], T('Stan DFA to podzbiór zbioru stanów NFA, a 4-elementowy zbiór ma 2⁴ = 16 podzbiorów.', 'A DFA state is a subset of the NFA states, and a 4-element set has 2⁴ = 16 subsets.')),
+        QZ(2, T('Które słowo pasuje do wyrażenia regularnego (a|b)*abb?', 'Which word matches the regular expression (a|b)*abb?'), ['babb', 'abba', 'ab', 'bba'], T('(a|b)* to dowolny ciąg liter a i b, a słowo musi kończyć się na abb.', '(a|b)* is any string of a and b, and the word must end in abb.')),
+        QZ(2, T('Maszyna Turinga dodaje 1 do liczby dwójkowej na taśmie. Co zostanie na taśmie po uruchomieniu dla 1011?', 'A Turing machine adds 1 to a binary number on the tape. What is on the tape after running it on 1011?'), ['1100', '1012', '1010', '10110'], T('1011₂ = 11, a 11 + 1 = 12 = 1100₂. Maszyna zamienia końcowe jedynki na zera i pierwsze zero od prawej na jedynkę.', '1011₂ = 11 and 11 + 1 = 12 = 1100₂. The machine turns trailing 1s into 0s and the first 0 from the right into 1.')),
+        QZ(3, T('Który z tych języków NIE da się rozpoznać automatem skończonym?', 'Which of these languages can NOT be recognised by a finite automaton?'), [T('słowa postaci aⁿbⁿ (tyle samo a, co potem b)', 'words aⁿbⁿ (as many a’s as b’s after them)'), T('słowa z parzystą liczbą jedynek', 'words with an even number of 1s'), T('liczby dwójkowe podzielne przez 3', 'binary numbers divisible by 3'), T('słowa kończące się na ab', 'words ending in ab')], T('Do aⁿbⁿ trzeba liczyć dowolnie dużo a, a automat skończony ma tylko skończenie wiele stanów (lemat o pompowaniu). Wystarczy za to stos albo taśma.', 'aⁿbⁿ needs to count arbitrarily many a’s, but a finite automaton has finitely many states (pumping lemma). A stack or a tape is enough.')),
       ],
     }),
   ],

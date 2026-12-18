@@ -11,7 +11,7 @@ Aplikacja do nauki **algorytmiki** z grywalizacją i kapibarą Kapi – pod egza
 | **Java** | IntelliJ IDEA | interpreter KapiJava w przeglądarce |
 | **Python** | PyCharm | prawdziwy CPython (Pyodide) |
 
-Każdy kurs ma **18 działów, 57 lekcji i 689 zadań**, wszystkie działy są odblokowane od początku.
+Każdy kurs ma **18 działów, 58 lekcji i 699 zadań**, wszystkie działy są odblokowane od początku.
 
 Siostrzane aplikacje: **KapiPasta - Python**, **KapiPasta - C#**, **KapiPasta - WPF**, **KapiPasta - Django**, **KapiPasta - React**, **KapiPasta - Testy jednostkowe** (ta sama kapibara, ten sam system XP, odznak, ocen i panelu nauczyciela).
 
@@ -38,6 +38,7 @@ To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce
 - **Klimaty grywalizacji:** 🎫 Sprzedawca biletów, 🧭 Odkrywca, 🏊 Pływak – nazwy działów, poziomów, strój Kapi, dekoracje.
 - **Wygląd IDE zależny od języka**, jasny/ciemny motyw, PL | EN.
 - **Plac zabaw:** własny kod w wybranym języku z danymi wejściowymi oraz **animacja dowolnego algorytmu z kursu na własnych danych**.
+- **Laboratorium grafów i automatów 🧪:** w lekcjach o grafach przyciski otwierają wbudowany **KapiSimGraph** z gotowym przykładem (BFS/DFS, Dijkstra na mapie Polski, A*, Prim, Kruskal, sortowanie topologiczne, kolorowanie, Euler, maksymalny przepływ, Floyd–Warshall, automaty DFA/NFA, maszyna Turinga). Uczeń może zmieniać graf i krokować algorytm; laboratorium nie nadpisuje jego własnych projektów. Działa też w wersji jednoplikowej (`dist/`), bo KapiSimGraph jest do niej dołączony.
 - **Postęp i nauczyciel:** zakodowany plik postępu (osobny dla każdego kursu), panel nauczyciela z PIN-em, tabelą klasy, oceną działów, eksportem CSV i weryfikacją rozwiązań. Statystyki uczciwości: czas poza aplikacją, kopiowanie i wklejanie tekstu spoza aplikacji, użycia prawego przycisku myszy.
 
 ### Działy
@@ -81,6 +82,16 @@ node tools/bundle.js           # cała aplikacja w jednym pliku dist/kapipasta-a
 ```
 
 Wymagania do budowania: Node.js 22 i Python 3.
+
+## Źródła
+
+- T. H. Cormen, C. E. Leiserson, R. L. Rivest, C. Stein, *Wprowadzenie do algorytmów*, PWN (algorytmy grafowe, przepływy, Floyd–Warshall).
+- J. E. Hopcroft, R. Motwani, J. D. Ullman, *Wprowadzenie do teorii automatów, języków i obliczeń*, PWN (DFA, NFA, konstrukcja podzbiorów, minimalizacja, maszyny Turinga).
+- P. E. Hart, N. J. Nilsson, B. Raphael, „A Formal Basis for the Heuristic Determination of Minimum Cost Paths”, *IEEE Trans. SSC* 4(2), 1968 (A*).
+- A. B. Kahn, „Topological sorting of large networks”, *CACM* 5(11), 1962.
+- J. Edmonds, R. M. Karp, „Theoretical improvements in algorithmic efficiency for network flow problems”, *JACM* 19(2), 1972.
+- CKE, informator i arkusze egzaminu zawodowego INF.04 (zakres materiału).
+- Laboratorium: [KapiSimGraph](https://github.com/thecappiestsoft/KapiSimGraph) (MIT) – jego README ma pełną bibliografię.
 
 ## Licencja
 

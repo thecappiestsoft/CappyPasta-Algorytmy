@@ -8,6 +8,8 @@ const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 let html = read('index.html');
 html = html.replace(/<link rel="stylesheet" href="(?!https?:)([^"?]+)(?:\?[^"]*)?">/g, (_, f) => '<style>\n' + read(f) + '\n</style>');
 html = html.replace(/<script src="([^"?]+)(?:\?[^"]*)?"><\/script>/g, (_, f) => '<script>\n' + read(f).replace(/<\/script/gi, '<\\/script') + '\n</script>');
+// laboratorium KapiSimGraph wbudowane jako base64 (js/lab.js zamienia je na adres blob:)
+if (fs.existsSync(path.join(ROOT, 'lab', 'kapisimgraph.html'))) html = html.replace('</body>', '<script type="text/plain" id="kapisimgraph-b64">' + fs.readFileSync(path.join(ROOT, 'lab', 'kapisimgraph.html')).toString('base64') + '</script>\n</body>');
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
 const out = path.join(ROOT, 'dist', 'kapipasta-algorytmy.html');
 fs.writeFileSync(out, html);
