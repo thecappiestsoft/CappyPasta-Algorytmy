@@ -85,6 +85,8 @@ node tools/bundle.js           # cała aplikacja w jednym pliku dist/kapipasta-a
 
 Wymagania do budowania: Node.js 22 i Python 3.
 
+Silniki C#, Javy i C++ (`js/engines/`) pochodzą ze wspólnego modułu **KapiCode**; wersję i skróty plików zapisuje `kapicode.json`. Poprawki wprowadzaj w KapiCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze KapiCode).
+
 ## Źródła
 
 - T. H. Cormen, C. E. Leiserson, R. L. Rivest, C. Stein, *Wprowadzenie do algorytmów*, PWN (algorytmy grafowe, przepływy, Floyd–Warshall).
