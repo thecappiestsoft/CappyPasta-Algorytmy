@@ -1,6 +1,6 @@
 # CappyPasta - Algorytmy 🧮🦫
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Algorytmy na CappySoft.pl](https://cappysoft.pl/2026/12/04/kapipasta-algorytmy/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Algorytmy na CappySoft.pl](https://cappysoft.pl/2026/12/04/cappypasta-algorytmy/)
 
 Aplikacja do nauki **algorytmiki** z grywalizacją i kapibarą Kapi – pod egzamin zawodowy **INF.04**. Przed kursem wybierasz język, w którym piszesz kod (osobny kurs i osobny postęp dla każdego):
 
