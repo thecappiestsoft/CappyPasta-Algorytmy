@@ -1,8 +1,8 @@
-/* ===== KapiPasta: wspólne usprawnienia interfejsu (ten sam plik we wszystkich KapiPastach) =====
+/* ===== CappyPasta: wspólne usprawnienia interfejsu (ten sam plik we wszystkich CappyPastach) =====
    1) „Skrzydełko” – chowanie i pokazywanie panelu z tematami (Ctrl+B), zapamiętane na urządzeniu.
    2) Klikalne ikony paska narzędzi: ramka + podpis (na wąskich ekranach sam symbol w ramce).
-   3) Zamiast atrapy menu IDE (File/Edit/View…) – pasek nawigacji KapiPasty z przyciskami w ramkach.
-   Działa na gotowym DOM-ie po każdym renderowaniu (afterRender), więc nie wymaga zmian w app.js poszczególnych KapiPast. */
+   3) Zamiast atrapy menu IDE (File/Edit/View…) – pasek nawigacji CappyPasty z przyciskami w ramkach.
+   Działa na gotowym DOM-ie po każdym renderowaniu (afterRender), więc nie wymaga zmian w app.js poszczególnych CappyPast. */
 (function () {
 'use strict';
 const LSK = 'kapipasta-ui';
@@ -48,7 +48,7 @@ function labelIcons() {
     b.insertAdjacentHTML('beforeend', `<span class="tb-lbl">${short.replace(/</g, '&lt;')}</span>`);
   });
   document.querySelectorAll('.vstool .vt-run').forEach(b => b.classList.add('kp-lab', 'kp-run'));
-  // KapiPasta Python (układ PyCharm): pionowy pasek narzędzi i przycisk Uruchom – ramki bez podpisów
+  // CappyPasta Python (układ PyCharm): pionowy pasek narzędzi i przycisk Uruchom – ramki bez podpisów
   document.querySelectorAll('.workspace > nav.stripe').forEach(n => n.classList.add('kp-stripe'));
   document.querySelectorAll('header.toolbar .tb-run').forEach(b => { if (b.querySelector('.tb-lbl')) return; b.classList.add('kp-run2'); b.insertAdjacentHTML('beforeend', `<span class="tb-lbl">${T('Uruchom', 'Run')}</span>`); });
   // elementy, które tylko udają IDE (lista rozwijana konfiguracji itp.) – wyraźnie nieaktywne
@@ -70,7 +70,7 @@ function buildMenu() {
 }
 function helpModal() {
   const rows = [['▶', T('Uruchom', 'Run'), T('uruchamia przykład albo Twój kod', 'runs the example or your code')], ['🏖️', T('Plac zabaw', 'Playground'), T('własne programy bez oceniania', 'your own programs, no grading')], ['🏅', T('Odznaki', 'Badges'), T('poziom, XP i zdobyte odznaki', 'level, XP and badges')], ['💾', T('Postęp', 'Progress'), T('zapis i wczytanie postępu (plik dla nauczyciela)', 'save and load progress (a file for the teacher)')], ['🧑‍🏫', T('Nauczyciel', 'Teacher'), T('panel nauczyciela (PIN)', 'the teacher panel (PIN)')], ['📚', T('Skrzydełko', 'Wing'), T('chowa i pokazuje panel z tematami (Ctrl+B)', 'hides and shows the topics panel (Ctrl+B)')], ['🌙 ⚙️', T('Wygląd', 'Look'), T('tryb ciemny i ustawienia', 'dark mode and settings')]];
-  const html = `<div class="mh">❓ ${T('Jak korzystać z KapiPasty', 'How to use KapiPasta')}<button class="btn sm ghost" data-act="close">✕</button></div><div class="mb"><p>${T('Wygląd przypomina prawdziwe IDE, ale klikalne są <b>przyciski w ramkach</b> – na górnym pasku i na pasku narzędzi.', 'It looks like a real IDE, but the clickable parts are the <b>framed buttons</b> on the top bar and the toolbar.')}</p><table class="tt">${rows.map(r => `<tr><td style="font-size:18px">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</table></div>`;
+  const html = `<div class="mh">❓ ${T('Jak korzystać z CappyPasty', 'How to use CappyPasta')}<button class="btn sm ghost" data-act="close">✕</button></div><div class="mb"><p>${T('Wygląd przypomina prawdziwe IDE, ale klikalne są <b>przyciski w ramkach</b> – na górnym pasku i na pasku narzędzi.', 'It looks like a real IDE, but the clickable parts are the <b>framed buttons</b> on the top bar and the toolbar.')}</p><table class="tt">${rows.map(r => `<tr><td style="font-size:18px">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</table></div>`;
   if (typeof modal === 'function') modal(html);
 }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Build & verify KapiPasta - Algorytmy.
-   Treść: content/*.js (PL + EN w jednym pliku: T('polski', 'English') albo «polski|English»), algorytmy w KapiAlgo (js/algo).
+/* Build & verify CappyPasta - Algorytmy.
+   Treść: content/*.js (PL + EN w jednym pliku: T('polski', 'English') albo «polski|English»), algorytmy w CappyAlgo (js/algo).
    Build kompiluje każdy algorytm, uruchamia go interpreterem KA i – po wygenerowaniu kodu – w 4 silnikach (C++, C#, Java,
    Python; te same co w przeglądarce). Każdy język musi wypisać dokładnie to samo. Sprawdza też każde zadanie (wynik quizu,
    luki i ich alternatywy, linia błędu, rozwiązanie i kod startowy, warianty schematów) i zapisuje js/data/course.js

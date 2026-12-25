@@ -3,7 +3,7 @@ import java.util.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.*;
 import org.junit.jupiter.params.provider.*;
-// Uruchamia testy (jak JUnit Jupiter) i wypisuje linie: STATUS<TAB>nazwa<TAB>komunikat – do porównania z KapiJUnit (tools/javacheck.js)
+// Uruchamia testy (jak JUnit Jupiter) i wypisuje linie: STATUS<TAB>nazwa<TAB>komunikat – do porównania z CappyJUnit (tools/javacheck.js)
 public class KapiRunner {
   public static java.io.PrintStream OUT = System.out;
   public static ClassLoader LOADER = KapiRunner.class.getClassLoader();

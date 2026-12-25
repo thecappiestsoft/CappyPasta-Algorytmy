@@ -3,7 +3,7 @@ import org.opentest4j.*;
 import org.junit.jupiter.api.function.*;
 import java.util.*;
 import java.util.function.Supplier;
-// Minimalna podróbka JUnit 5 Assertions – te same komunikaty co org.junit.jupiter.api.AssertionUtils (do porównania z KapiJUnit)
+// Minimalna podróbka JUnit 5 Assertions – te same komunikaty co org.junit.jupiter.api.AssertionUtils (do porównania z CappyJUnit)
 public final class Assertions {
   private static String pre(Object m) { String s = m instanceof Supplier ? String.valueOf(((Supplier<?>) m).get()) : (String) m; return s == null || s.isEmpty() ? "" : s + " ==> "; }
   private static String fmt(Object e, Object a) {

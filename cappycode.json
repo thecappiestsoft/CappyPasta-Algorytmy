@@ -1,0 +1,28 @@
+{
+  "modul": "CappyCode",
+  "wersja": "1.0.0",
+  "katalog": "js/engines",
+  "czesci": [
+    "cs",
+    "mstest",
+    "java",
+    "cpp"
+  ],
+  "pliki": {
+    "cs/lexer.js": "acbf67b6a92b973fa917cad44d7545003f9942fe801f274ac2123157601c3d04",
+    "cs/parser.js": "b70a225d02ddfb00475e226788fc7653cfd02d01b8fc626d43d8eb6ef77cd296",
+    "cs/runtime.js": "4d96a8646862964ebab1e1a09c4cc582db7269eabbbd250c48add1fff8689f2f",
+    "cs/builtins.js": "413accc457d5af5de09e347f984169689fffcaa05d43d7f7f1b08100710a1db3",
+    "cs/check.js": "755ccf4f1987af0b02519d16cb5645398a1d6d89a24eee7240dd1766762f8ea6",
+    "cs/mstest.js": "ad6935f830fe025d8f552e870c606fc709ebcbef833df343f413b34746f51377",
+    "java/jtrans.js": "bbefa863fb4cde672a8e4fabe22cdf81cd2c1b3c6ed74499dab9e637824fa2aa",
+    "java/jruntime.js": "4706aad71ac7316873446ab087bf51c963dcb12266ceb6b03ed6292335d3cebd",
+    "java/junit.js": "be305ba32c2dbac650243398a5d3c7f972188bd10962a38991185a90718ee073",
+    "cpp/ctrans.js": "a6a9063836a9515f59953db0ed996f37ac547f9568154fad6409c4e4e7ea7c83",
+    "cpp/cemit.js": "5ca4c2649a2e7b8e71631b5c4fafa2cee08f394e25037afac585c0d6c530f9fc",
+    "cpp/cproject.js": "9eed66c44757b8586f4b48d3cfbb39ebe0134a8abc7f961649fa1e8c6eebb247",
+    "cpp/cruntime.js": "c31475da0eb434fbec16da0d2c506f8c91a7474ec67d0c2793c171b8ff640140",
+    "cpp/cstd.js": "fccf6d47b826ce63f4e5ac6ad2b41f3eb956ed74640fcf61a19ff9c72421879c",
+    "cpp/cpptest.js": "74a7430c6ee9d044e1e0e85df1b4272d2c37cbe6756845fe6becca5d2aaf5343"
+  }
+}

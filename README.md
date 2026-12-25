@@ -1,19 +1,19 @@
-# KapiPasta - Algorytmy 🧮🦫
+# CappyPasta - Algorytmy 🧮🦫
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Algorytmy na CappySoft.pl](https://cappysoft.pl/2026/12/04/kapipasta-algorytmy/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Algorytmy na CappySoft.pl](https://cappysoft.pl/2026/12/04/kapipasta-algorytmy/)
 
 Aplikacja do nauki **algorytmiki** z grywalizacją i kapibarą Kapi – pod egzamin zawodowy **INF.04**. Przed kursem wybierasz język, w którym piszesz kod (osobny kurs i osobny postęp dla każdego):
 
 | kurs | wygląd IDE | uruchamianie kodu |
 |---|---|---|
-| **C++** | Visual Studio | interpreter KapiC++ w przeglądarce |
-| **C#** | Visual Studio | interpreter KapiSharp w przeglądarce |
-| **Java** | IntelliJ IDEA | interpreter KapiJava w przeglądarce |
+| **C++** | Visual Studio | interpreter CappyC++ w przeglądarce |
+| **C#** | Visual Studio | interpreter CappySharp w przeglądarce |
+| **Java** | IntelliJ IDEA | interpreter CappyJava w przeglądarce |
 | **Python** | PyCharm | prawdziwy CPython (Pyodide) |
 
 Każdy kurs ma **18 działów, 58 lekcji i 701 zadań**, wszystkie działy są odblokowane od początku.
 
-Siostrzane aplikacje: **KapiPasta - Python**, **KapiPasta - C#**, **KapiPasta - WPF**, **KapiPasta - Django**, **KapiPasta - React**, **KapiPasta - Testy jednostkowe** (ta sama kapibara, ten sam system XP, odznak, ocen i panelu nauczyciela).
+Siostrzane aplikacje: **CappyPasta - Python**, **CappyPasta - C#**, **CappyPasta - WPF**, **CappyPasta - Django**, **CappyPasta - React**, **CappyPasta - Testy jednostkowe** (ta sama kapibara, ten sam system XP, odznak, ocen i panelu nauczyciela).
 
 To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce. Wystarczy GitHub Pages.
 
@@ -39,8 +39,8 @@ To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce
 - **Wygląd IDE zależny od języka**, jasny/ciemny motyw, PL | EN.
 - **Plac zabaw:** własny kod w wybranym języku z danymi wejściowymi oraz **animacja dowolnego algorytmu z kursu na własnych danych**.
 - **Laboratoria 🧪:** przyciski w teorii otwierają wbudowany symulator z gotowym przykładem. Uczeń może go zmieniać, a laboratorium nie nadpisuje jego własnych projektów. Oba symulatory są dołączone także do wersji jednoplikowej (`dist/`).
-  - **KapiSimGraph** (lekcje o grafach): BFS/DFS, Dijkstra na mapie Polski, A*, Prim, Kruskal, sortowanie topologiczne, kolorowanie, Euler, maksymalny przepływ, Floyd–Warshall, automaty DFA/NFA, maszyna Turinga.
-  - **KapiSimLogic** (warunki złożone i systemy liczbowe): spójniki i, lub, nie jako bramki logiczne, rok przestępny jako układ z tabelą prawdy, półsumator i sumator liczb 4-bitowych.
+  - **CappySimGraph** (lekcje o grafach): BFS/DFS, Dijkstra na mapie Polski, A*, Prim, Kruskal, sortowanie topologiczne, kolorowanie, Euler, maksymalny przepływ, Floyd–Warshall, automaty DFA/NFA, maszyna Turinga.
+  - **CappySimLogic** (warunki złożone i systemy liczbowe): spójniki i, lub, nie jako bramki logiczne, rok przestępny jako układ z tabelą prawdy, półsumator i sumator liczb 4-bitowych.
 - **Postęp i nauczyciel:** zakodowany plik postępu (osobny dla każdego kursu), panel nauczyciela z PIN-em, tabelą klasy, oceną działów, eksportem CSV i weryfikacją rozwiązań. Statystyki uczciwości: czas poza aplikacją, kopiowanie i wklejanie tekstu spoza aplikacji, użycia prawego przycisku myszy.
 
 ### Działy
@@ -68,24 +68,24 @@ To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce
 
 ## Jak to działa
 
-Algorytmy w treści kursu są zapisane w małym języku **KapiAlgo** (`js/algo/ka.js`) – z wcięciami i typami. Z jednego źródła powstają:
+Algorytmy w treści kursu są zapisane w małym języku **CappyAlgo** (`js/algo/ka.js`) – z wcięciami i typami. Z jednego źródła powstają:
 
 - kod w C++, C#, Javie i Pythonie (`js/algo/emit.js`) z mapą linii,
 - pseudokod (PL/EN), lista kroków i schemat blokowy (`js/algo/flow.js`, `js/algo/svg.js`),
 - ślad wykonania dla animacji (interpreter w `ka.js`, odtwarzacz w `js/algo/player.js`).
 
-`tools/build.js` czyta `content/*.js`, uruchamia **każdy** przykład, quiz, rozwiązanie i błędną wersję w interpreterze KapiAlgo **oraz** w czterech silnikach (KapiC++, KapiSharp, KapiJava i prawdziwy Python) i sprawdza, czy wyniki są identyczne. Odpowiedzi do zadań są zapisywane jako skróty (nie ma ich jawnie w pliku). Wynik trafia do `js/data/course.js`.
+`tools/build.js` czyta `content/*.js`, uruchamia **każdy** przykład, quiz, rozwiązanie i błędną wersję w interpreterze CappyAlgo **oraz** w czterech silnikach (CappyC++, CappySharp, CappyJava i prawdziwy Python) i sprawdza, czy wyniki są identyczne. Odpowiedzi do zadań są zapisywane jako skróty (nie ma ich jawnie w pliku). Wynik trafia do `js/data/course.js`.
 
 ```bash
 node tools/build.js            # zbuduj js/data/course.js
 node tools/build.js --check    # sprawdź treść bez zapisu (tak działa CI)
 node tools/build.js --only=15  # tylko dział 15
-node tools/bundle.js           # cała aplikacja w jednym pliku dist/kapipasta-algorytmy.html
+node tools/bundle.js           # cała aplikacja w jednym pliku dist/cappypasta-algorytmy.html
 ```
 
 Wymagania do budowania: Node.js 22 i Python 3.
 
-Silniki C#, Javy i C++ (`js/engines/`) pochodzą ze wspólnego modułu **KapiCode**; wersję i skróty plików zapisuje `kapicode.json`. Poprawki wprowadzaj w KapiCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze KapiCode).
+Silniki C#, Javy i C++ (`js/engines/`) pochodzą ze wspólnego modułu **CappyCode**; wersję i skróty plików zapisuje `cappycode.json`. Poprawki wprowadzaj w CappyCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze CappyCode).
 
 ## Źródła
 
@@ -96,7 +96,7 @@ Silniki C#, Javy i C++ (`js/engines/`) pochodzą ze wspólnego modułu **KapiCod
 - J. Edmonds, R. M. Karp, „Theoretical improvements in algorithmic efficiency for network flow problems”, *JACM* 19(2), 1972.
 - CKE, informator i arkusze egzaminu zawodowego INF.04 (zakres materiału).
 - M. M. Mano, C. R. Kime, *Logic and Computer Design Fundamentals*, Pearson (bramki, prawa De Morgana, sumatory).
-- Laboratoria: [KapiSimGraph](https://github.com/thecappiestsoft/KapiSimGraph) i [KapiSimLogic](https://github.com/thecappiestsoft/KapiSimLogic) (MIT) – ich README mają pełne bibliografie.
+- Laboratoria: [CappySimGraph](https://github.com/thecappiestsoft/CappySimGraph) i [CappySimLogic](https://github.com/thecappiestsoft/CappySimLogic) (MIT) – ich README mają pełne bibliografie.
 
 ## Licencja
 

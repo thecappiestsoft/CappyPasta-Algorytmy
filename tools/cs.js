@@ -1,4 +1,4 @@
-// Ładuje KapiSharp w Node (te same pliki co w przeglądarce). Pliki ładujemy tylko raz – KapiC++ i KapiJava korzystają
+// Ładuje CappySharp w Node (te same pliki co w przeglądarce). Pliki ładujemy tylko raz – CappyC++ i CappyJava korzystają
 // z tych samych klas (CS.StackOverflow, CS.Timeout…), więc ponowne wczytanie podmieniłoby im klasy błędów.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.join(__dirname, '..', 'js', 'engines', 'cs');

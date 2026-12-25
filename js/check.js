@@ -1,4 +1,4 @@
-/* ===== KapiCheck (Algorytmy): sprawdzanie zadań – ten sam kod w przeglądarce (js/app.js) i w tools/build.js =====
+/* ===== CappyCheck (Algorytmy): sprawdzanie zadań – ten sam kod w przeglądarce (js/app.js) i w tools/build.js =====
    E = silnik języka: { script(files, main, stdin) -> { out, err?, file?, line? } }                                  */
 (function (G) {
   'use strict';

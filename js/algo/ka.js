@@ -1,4 +1,4 @@
-/* ===== KapiAlgo (KA): jeden opis algorytmu -> C++, C#, Java, Python, pseudokod, lista kroków, schemat blokowy =====
+/* ===== CappyAlgo (KA): jeden opis algorytmu -> C++, C#, Java, Python, pseudokod, lista kroków, schemat blokowy =====
    Ten plik: lekser, parser, sprawdzanie typów i interpreter (ze śladem wykonania do animacji).
    Działa w przeglądarce (window.KA) i w Node (require) – tools/build.js używa dokładnie tego samego kodu.
 

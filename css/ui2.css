@@ -1,4 +1,4 @@
-/* ===== KapiPasta: wspólne usprawnienia interfejsu (js/ui2.js) ===== */
+/* ===== CappyPasta: wspólne usprawnienia interfejsu (js/ui2.js) ===== */
 /* --- skrzydełko panelu tematów (szyna obok panelu) --- */
 .kp-rail{position:relative;width:0;flex:0 0 0;z-index:30}
 .kp-wing{position:absolute;top:50%;transform:translateY(-50%);right:0;display:flex;flex-direction:column;align-items:center;gap:6px;
@@ -46,10 +46,10 @@ body.dark{color-scheme:dark}
 .tb-run.kp-run2 .tb-lbl{font-size:12px;font-weight:600}
 header.toolbar .menubar.kp-menu{display:flex;align-items:center}
 
-/* --- układ: tematy po lewej, asystent Kapi po prawej (jak w KapiPaście Python) --- */
+/* --- układ: tematy po lewej, asystent Kapi po prawej (jak w CappyPaście Python) --- */
 @media (max-width:1180px){.workspace > .kapi-panel{display:none}}
 
-/* ---- laboratorium KapiSimGraph (przyciski w teorii i okno z symulatorem) ---- */
+/* ---- laboratorium CappySimGraph (przyciski w teorii i okno z symulatorem) ---- */
 .lab-cta { display: inline-flex; align-items: center; gap: 8px; margin: 6px 6px 6px 0; padding: 8px 14px; border-radius: 12px; border: 1px solid #7dd3fc; background: linear-gradient(135deg, #e0f2fe, #f0f9ff); color: #075985; font: 700 14px/1.2 Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 6px rgba(3, 105, 161, .12); transition: transform .12s, box-shadow .12s; }
 .lab-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(3, 105, 161, .22); }
 .lab-cta small { font-weight: 500; color: #0369a1; }

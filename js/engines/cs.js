@@ -1,4 +1,4 @@
-/* ===== Silnik C#: interpreter KapiSharp + KapiMSTest (js/engines/cs/*.js) – działa w przeglądarce, bez serwera =====
+/* ===== Silnik C#: interpreter CappySharp + CappyMSTest (js/engines/cs/*.js) – działa w przeglądarce, bez serwera =====
    Ten sam kod uruchamia tools/build.js (tools/cs.js), więc wyniki w aplikacji są takie same jak przy weryfikacji treści. */
 (function () {
   let state = 'ready'; const listeners = new Set();

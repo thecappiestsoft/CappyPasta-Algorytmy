@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Bundle the whole app into ONE self-contained HTML file: dist/kapipasta-algorytmy.html
+/* Bundle the whole app into ONE self-contained HTML file: dist/cappypasta-algorytmy.html
    (useful for sharing as a single file or hosting where only one file is allowed).
    Usage: node tools/build.js && node tools/bundle.js                                   */
 const fs = require('fs'), path = require('path');
@@ -8,9 +8,9 @@ const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 let html = read('index.html');
 html = html.replace(/<link rel="stylesheet" href="(?!https?:)([^"?]+)(?:\?[^"]*)?">/g, (_, f) => '<style>\n' + read(f) + '\n</style>');
 html = html.replace(/<script src="([^"?]+)(?:\?[^"]*)?"><\/script>/g, (_, f) => '<script>\n' + read(f).replace(/<\/script/gi, '<\\/script') + '\n</script>');
-// laboratorium KapiSimGraph wbudowane jako base64 (js/lab.js zamienia je na adres blob:)
+// laboratorium CappySimGraph wbudowane jako base64 (js/lab.js zamienia je na adres blob:)
 for (const f of ['kapisimgraph', 'kapisimlogic']) if (fs.existsSync(path.join(ROOT, 'lab', f + '.html'))) html = html.replace('</body>', '<script type="text/plain" id="' + f + '-b64">' + fs.readFileSync(path.join(ROOT, 'lab', f + '.html')).toString('base64') + '</script>\n</body>'); // laboratoria (js/lab.js)
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
-const out = path.join(ROOT, 'dist', 'kapipasta-algorytmy.html');
+const out = path.join(ROOT, 'dist', 'cappypasta-algorytmy.html');
 fs.writeFileSync(out, html);
 console.log('written', path.relative(ROOT, out), Math.round(html.length / 1024) + ' KB');

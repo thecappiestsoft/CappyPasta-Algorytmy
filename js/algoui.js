@@ -1,5 +1,5 @@
-/* ===== KapiPasta - Algorytmy: widoki lekcji i zadań (nadpisują ogólne widoki z js/app.js) =====
-   Algorytmy w danych kursu są zapisane w KapiAlgo (KA); kod w języku kursu, pseudokod, schemat blokowy i lista kroków
+/* ===== CappyPasta - Algorytmy: widoki lekcji i zadań (nadpisują ogólne widoki z js/app.js) =====
+   Algorytmy w danych kursu są zapisane w CappyAlgo (KA); kod w języku kursu, pseudokod, schemat blokowy i lista kroków
    powstają tutaj z tego samego opisu (js/algo/*.js) – dokładnie tak samo jak w tools/build.js, który je sprawdził. */
 const KAC = new Map();
 function kaProg(src, lenient) { const k = (lenient ? 'L|' : '') + src; if (!KAC.has(k)) { try { KAC.set(k, KA.compile(src, lenient ? { lenient: true } : undefined)); } catch (e) { console.error(e, src); KAC.set(k, null); } } return KAC.get(k); }

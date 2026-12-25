@@ -11,7 +11,7 @@ int main() {
     if (r.status == "pass" && !st().fails.empty()) { r.status = "fail"; std::string m; for (size_t i = 0; i < st().fails.size(); i++) m += (i ? "\n\n" : "") + st().fails[i]; r.msg = m; }
     results().push_back(r);
   };
-  // kolejność jak w pliku: TEST/TEST_F i TEST_P razem nie są przeplatane – KapiC++ też najpierw idzie po klasach w kolejności definicji
+  // kolejność jak w pliku: TEST/TEST_F i TEST_P razem nie są przeplatane – CappyC++ też najpierw idzie po klasach w kolejności definicji
   for (auto& t : tests()) runOne(t.suite, t.name, t.run);
   for (auto& p : ptests()) for (auto& i : insts()) if (i.suite == p.suite) for (int k = 0; k < i.n; k++) { auto f = p.run; auto g = i.get; runOne(i.prefix + "/" + p.suite, p.name + "/" + std::to_string(k), [f, g, k] { f(k, g(k)); }); }
   emit();

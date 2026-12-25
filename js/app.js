@@ -1,4 +1,4 @@
-/* ================= KapiPasta - Algorytmy ================= */
+/* ================= CappyPasta - Algorytmy ================= */
 const LS = 'kapialgo-v1', LST = 'kapialgo-teacher-v1';
 const COURSE_IDS = ['cpp', 'cs', 'py', 'java'];
 const CINFO = {
@@ -489,7 +489,7 @@ function frame(inner) {
   const navBtns = ob ? `<button class="tb-btn ${V.view === 'sandbox' ? 'on' : ''}" data-act="go" data-a="sandbox" title="${tr('sandbox')}">🏖️</button><button class="tb-btn ${V.view === 'profile' ? 'on' : ''}" data-act="go" data-a="profile" title="${tr('profile')}">🏅</button><button class="tb-btn" data-act="progress" title="${tr('progress')}">💾</button><button class="tb-btn ${V.view === 'teacher' ? 'on' : ''}" data-act="go" data-a="teacher" title="${tr('teacher')}">🧑‍🏫</button>` : '';
   const titlebar = `<header class="titlebar">
  <button class="tb-btn menu-btn" data-act="drawer" aria-label="menu">☰</button>
- <button class="tb-logo" data-act="go" data-a="welcome"><span class="lg">${logoSvg()}</span><span class="tb-name">KapiPasta - ${tr('appShort')}</span></button>
+ <button class="tb-logo" data-act="go" data-a="welcome"><span class="lg">${logoSvg()}</span><span class="tb-name">CappyPasta - ${tr('appShort')}</span></button>
  <nav class="menubar desk-only">${menu}</nav>
  ${ide === 'vs' ? `<span class="vs-search desk-only">🔍 ${S.lang === 'pl' ? 'Wyszukaj (Ctrl+Q)' : 'Search (Ctrl+Q)'}</span><span class="tb-proj desk-only">${esc(solName())}</span>` : `<span class="vs-search desk-only">🔍 ${S.lang === 'pl' ? 'Szukaj wszędzie' : 'Search Everywhere'} (Shift Shift)</span><span class="tb-proj desk-only">${esc(proj)}</span>`}
  <span class="tb-sp"></span>
@@ -941,7 +941,7 @@ function fillCheck() {
 function bugAnswer(n) { const t = curTask(), A = V.ans[t.id]; if (Seal.h(t.id, n) === t.lh) { A.badMsg = null; good(t, A); } else { A.wrong = (A.wrong || []).concat(n); bad(t, A); } renderMain(); }
 
 /* ===== progress encode / decode ===== */
-const SALT = 'CappySoft.pl/KapiAlgo#2026';
+const SALT = 'CappySoft.pl/CappyAlgo#2026';
 const PFX = 'KAPIALGO1';
 function fnv(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0'); }
 const xorb = b => { const k = new TextEncoder().encode(SALT); return b.map((x, i) => x ^ k[i % k.length] ^ (i * 7 & 255)); };
@@ -977,7 +977,7 @@ async function saveFile(filename, data, mime = 'text/plain') {
 function fileName() { return `kapipasta-algorytmy-${S.course}-${(S.name || 'uczen').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '_')}${S.cls ? '-' + S.cls.replace(/[^\w-]+/g, '') : ''}-${todayStr()}.txt`; }
 async function progressModal() {
   const code = await encodeProgress(payload());
-  const fileTxt = `# KapiPasta - ${tr('appShort')} (${CINFO[S.course].name}) – ${S.lang === 'en' ? 'student progress (encoded file, do not edit)' : 'postęp ucznia (plik zakodowany, nie edytuj)'}\n# ${S.name}${S.cls ? ' / ' + S.cls : ''} · ${new Date().toLocaleString()}\n${code.match(/.{1,76}/g).join('\n')}\n`;
+  const fileTxt = `# CappyPasta - ${tr('appShort')} (${CINFO[S.course].name}) – ${S.lang === 'en' ? 'student progress (encoded file, do not edit)' : 'postęp ucznia (plik zakodowany, nie edytuj)'}\n# ${S.name}${S.cls ? ' / ' + S.cls : ''} · ${new Date().toLocaleString()}\n${code.match(/.{1,76}/g).join('\n')}\n`;
   window._PF = fileTxt;
   modal(`<div class="mh">💾 ${tr('progress')} · ${esc(CINFO[S.course].name)}<button class="btn sm ghost" data-act="close">✕</button></div><div class="mb">
 <h3>📤 ${tr('expTitle')}</h3><p class="muted">${tr('expDesc', { c: CINFO[S.course].name })}</p><p class="muted" style="font-size:12px">ℹ️ ${tr('awayInfo')}</p>

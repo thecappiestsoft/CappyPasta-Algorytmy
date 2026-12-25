@@ -1,4 +1,4 @@
-// Ładuje KapiJava (KapiSharp w trybie Javy) + KapiJUnit w Node (te same pliki co w przeglądarce).
+// Ładuje CappyJava (CappySharp w trybie Javy) + CappyJUnit w Node (te same pliki co w przeglądarce).
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', 'js', 'engines');
 const FILES = ['cs/lexer.js', 'cs/parser.js', 'cs/runtime.js', 'cs/builtins.js', 'cs/check.js', 'cs/mstest.js', 'java/jtrans.js', 'java/jruntime.js', 'java/junit.js'];

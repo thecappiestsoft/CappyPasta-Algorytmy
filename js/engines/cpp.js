@@ -1,4 +1,4 @@
-/* ===== Silnik C++: KapiC++ (KapiSharp w trybie C++) + KapiCppTest (js/engines/cpp/*.js) – działa w przeglądarce, bez serwera =====
+/* ===== Silnik C++: CappyC++ (CappySharp w trybie C++) + CappyCppTest (js/engines/cpp/*.js) – działa w przeglądarce, bez serwera =====
    Microsoft CppUnitTest albo GoogleTest (wybór w ustawieniach kursu). Ten sam kod uruchamia tools/build.js (tools/cpp.js),
    więc wyniki w aplikacji są takie same jak przy weryfikacji treści. */
 (function () {

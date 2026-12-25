@@ -1,4 +1,4 @@
-/* ===== KapiAlgo: odtwarzacz algorytmu krok po kroku (animacje w teorii) =====
+/* ===== CappyAlgo: odtwarzacz algorytmu krok po kroku (animacje w teorii) =====
    KA.mountPlayer(el, { src, fn, stdin, viz, L: 'cs', lg: 'pl', hl: (code, lang) => html, words }) – buduje widżet w el.
    Ślad wykonania pochodzi z interpretera KA (ten sam algorytm, z którego powstał kod w 4 językach), więc podświetlana
    linia kodu, blok schematu, krok listy i stan zmiennych zawsze się zgadzają.

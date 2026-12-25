@@ -1,4 +1,4 @@
-/* ===== Silnik Javy: KapiJava (KapiSharp w trybie Javy) + KapiJUnit (js/engines/java/*.js) – działa w przeglądarce, bez serwera =====
+/* ===== Silnik Javy: CappyJava (CappySharp w trybie Javy) + CappyJUnit (js/engines/java/*.js) – działa w przeglądarce, bez serwera =====
    Ten sam kod uruchamia tools/build.js (tools/java.js), więc wyniki w aplikacji są takie same jak przy weryfikacji treści. */
 (function () {
   let state = 'ready'; const listeners = new Set();

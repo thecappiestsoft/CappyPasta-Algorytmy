@@ -1,4 +1,4 @@
-/* ===== KapiAlgo: pseudokod, lista kroków i schemat blokowy (graf + rozmieszczenie) =====
+/* ===== CappyAlgo: pseudokod, lista kroków i schemat blokowy (graf + rozmieszczenie) =====
    KA.exprText(e, lg)               – wyrażenie w notacji matematycznej (←, ≠, ≤, mod, div)
    KA.pseudo(prog, lg, opts)        -> { code, map, blanks }   (opts.only = [funkcje], opts.blanks)
    KA.steps(prog, fname, lg)        -> { lines: ['K1: …'], map: { idWęzła: nrLinii } }

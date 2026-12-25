@@ -1,4 +1,4 @@
-/* ===== KapiAlgo: emitery kodu – Python, C#, Java, C++ =====
+/* ===== CappyAlgo: emitery kodu – Python, C#, Java, C++ =====
    KA.emit(prog, lang, opts) -> { code, map: { idWęzła: numerLinii(od 1) }, blanks: ['odpowiedź', …], fnLines }
    opts.mode: 'full' (cały program) | 'funcs' (same funkcje – widok ucznia w zadaniach „napisz funkcję”)
    opts.starter: true – usuń instrukcje oznaczone "~" (kod startowy ucznia); opts.only: [nazwy funkcji] */

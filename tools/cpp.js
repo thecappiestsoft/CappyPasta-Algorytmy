@@ -1,4 +1,4 @@
-// Ładuje KapiC++ (KapiSharp w trybie C++) + KapiCppTest w Node (te same pliki co w przeglądarce).
+// Ładuje CappyC++ (CappySharp w trybie C++) + CappyCppTest w Node (te same pliki co w przeglądarce).
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..', 'js', 'engines');
 const FILES = ['cs/lexer.js', 'cs/parser.js', 'cs/runtime.js', 'cs/builtins.js', 'cs/check.js', 'cs/mstest.js', 'cpp/ctrans.js', 'cpp/cemit.js', 'cpp/cproject.js', 'cpp/cruntime.js', 'cpp/cstd.js', 'cpp/cpptest.js'];

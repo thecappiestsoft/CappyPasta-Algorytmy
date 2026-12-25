@@ -4,7 +4,7 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-/* Prawdziwy javac + JVM do porównania z KapiJava (tools/javacheck.js). Jeden proces, kompilacja w pamięci.
+/* Prawdziwy javac + JVM do porównania z CappyJava (tools/javacheck.js). Jeden proces, kompilacja w pamięci.
    Protokół (stdin, linie):  FILE <nazwa> <base64>  …  RUN tests|main <klasa-main|-> <base64 stdin>
    Odpowiedź: COMPILE <base64 błędów>  albo  OUT <base64 wyjścia> / ERR <base64 wyjątku> / TEST <base64 linii KapiRunner>, na końcu END */
 public class KapiServer {

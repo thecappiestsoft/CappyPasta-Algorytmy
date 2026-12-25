@@ -1,5 +1,5 @@
-// Wspólne funkcje treści KapiPasta - Algorytmy (ładowane przed content/*.js).
-// Teksty: T('polski', 'English') albo krótko «polski|English». Kod algorytmów: KapiAlgo (KA) – patrz js/algo/ka.js.
+// Wspólne funkcje treści CappyPasta - Algorytmy (ładowane przed content/*.js).
+// Teksty: T('polski', 'English') albo krótko «polski|English». Kod algorytmów: CappyAlgo (KA) – patrz js/algo/ka.js.
 // Jeden opis w KA daje kod w C++, C#, Javie i Pythonie, pseudokod, listę kroków, schemat blokowy i animację.
 /* eslint-disable no-unused-vars */
 const escH = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -49,7 +49,7 @@ const BUILD = (l, q, src, stdins, why, o = {}) => Object.assign({ t: 'flow', l, 
 /* ---------- działy ---------- */
 const CHAPTERS = [];
 const CH = ch => { CHAPTERS.push(ch); return ch; };
-/** przycisk otwierający laboratorium KapiSimGraph z gotowym przykładem (js/lab.js); o: { algo, src, dst, word, tab, run } */
+/** przycisk otwierający laboratorium CappySimGraph z gotowym przykładem (js/lab.js); o: { algo, src, dst, word, tab, run } */
 const LAB = (tpl, label, sub = '', o = {}) => `<button class="lab-cta" data-lab="${tpl}"${Object.entries(o).map(([k, v]) => ` data-${k}="${v}"`).join('')}>🧪 ${label}${sub ? ` <small>${sub}</small>` : ''}</button>`;
 const LABS = (...b) => `<div class="lab-row">${b.join('')}</div>`;
 const LES = (id, title, o) => Object.assign({ id, title, ex: [], tasks: [] }, o);

@@ -1,4 +1,4 @@
-/* ===== KapiAlgo: rysowanie schematu blokowego jako SVG =====
+/* ===== CappyAlgo: rysowanie schematu blokowego jako SVG =====
    KA.flowSVG(flow, { hl: idPodświetlonego, visited: Set, cls }) -> tekst <svg>. Kolory z CSS (zmienne motywu). */
 (function (G) {
   'use strict';

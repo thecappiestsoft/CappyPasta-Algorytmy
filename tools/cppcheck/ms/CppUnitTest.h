@@ -1,4 +1,4 @@
-// Nakładka Microsoft CppUnitTest dla g++ – te same komunikaty co KapiC++ (sprawdzanie treści kursu).
+// Nakładka Microsoft CppUnitTest dla g++ – te same komunikaty co CappyC++ (sprawdzanie treści kursu).
 #pragma once
 #include "../common.h"
 namespace kapi {

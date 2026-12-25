@@ -10,7 +10,7 @@ function py() {
   PY = { call: (fn, args) => new Promise(res => { const id = ++seq; waiting[id] = res; srv.stdin.write(JSON.stringify({ id, fn, args }) + '\n'); }), close: () => srv.stdin.end() };
   return PY;
 }
-// Każdy silnik (KapiSharp, KapiJava, KapiC++) we własnym kontekście vm – mają wspólne pliki i globalny stan (CS.*),
+// Każdy silnik (CappySharp, CappyJava, CappyC++) we własnym kontekście vm – mają wspólne pliki i globalny stan (CS.*),
 // więc w jednym kontekście uruchomienie C++ zmieniałoby zachowanie C# i odwrotnie (w przeglądarce działa tylko jeden kurs naraz).
 const fs = require('fs'), vm = require('vm');
 const ENG = path.join(__dirname, '..', 'js', 'engines');

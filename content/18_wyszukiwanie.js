@@ -603,7 +603,7 @@ main
       ],
     }),
     LES('wy-lab', T('Laboratorium: więcej algorytmów grafowych i automaty', 'Lab: more graph algorithms and automata'), {
-      theory: T(`<p>W <b>laboratorium KapiSimGraph</b> rysujesz graf myszą, wybierasz algorytm i oglądasz go krok po kroku. Widać podświetlony wiersz pseudokodu, zawartość kolejki, stosu albo tablicy odległości i kolory na rysunku: <b>pomarańczowy</b> – przetwarzany, <b>niebieski</b> – w kolejce, <b>zielony</b> – gotowy, <b>złoty</b> – znaleziona droga. Kliknij przycisk 🧪, zmieniaj graf i sprawdzaj, co się stanie.</p>
+      theory: T(`<p>W <b>laboratorium CappySimGraph</b> rysujesz graf myszą, wybierasz algorytm i oglądasz go krok po kroku. Widać podświetlony wiersz pseudokodu, zawartość kolejki, stosu albo tablicy odległości i kolory na rysunku: <b>pomarańczowy</b> – przetwarzany, <b>niebieski</b> – w kolejce, <b>zielony</b> – gotowy, <b>złoty</b> – znaleziona droga. Kliknij przycisk 🧪, zmieniaj graf i sprawdzaj, co się stanie.</p>
 <h3>Kolejność i kolory</h3>
 <p><b>Sortowanie topologiczne</b> ustawia zadania tak, by każde było po wszystkich, od których zależy (plan nauki, kolejność kompilacji). Algorytm Kahna zaczyna od wierzchołków, do których nie wchodzi żadna strzałka, i „zdejmuje” je po kolei. Jeśli zostaną wierzchołki – graf ma cykl i kolejności nie ma.</p>
 ${LABS(LAB('topo', 'Plan nauki programowania', 'sortowanie topologiczne'))}
@@ -623,7 +623,7 @@ ${LABS(LAB('even1', 'Parzysta liczba jedynek', 'DFA'), LAB('div3', 'Podzielnoś�
 ${LABS(LAB('endab', 'Słowa kończące się na „ab”', 'NFA → DFA', { tab: 'trans' }))}
 <p><b>Maszyna Turinga</b> to automat z nieskończoną <b>taśmą</b>: czyta symbol pod głowicą, pisze nowy, przesuwa głowicę w lewo lub w prawo i zmienia stan. To matematyczny model każdego komputera – to, czego nie zrobi maszyna Turinga, nie zrobi żaden program.</p>
 ${LABS(LAB('tminc', 'Dodawanie jedynki w systemie dwójkowym', 'maszyna Turinga'), LAB('tmpal', 'Czy słowo jest palindromem?', 'maszyna Turinga'))}`,
-      `<p>In the <b>KapiSimGraph lab</b> you draw a graph with the mouse, pick an algorithm and watch it step by step: the highlighted pseudocode line, the queue, stack or distance table, and colours on the drawing: <b>orange</b> – processing, <b>blue</b> – queued, <b>green</b> – done, <b>gold</b> – the path found. Click a 🧪 button, change the graph and see what happens.</p>
+      `<p>In the <b>CappySimGraph lab</b> you draw a graph with the mouse, pick an algorithm and watch it step by step: the highlighted pseudocode line, the queue, stack or distance table, and colours on the drawing: <b>orange</b> – processing, <b>blue</b> – queued, <b>green</b> – done, <b>gold</b> – the path found. Click a 🧪 button, change the graph and see what happens.</p>
 <h3>Order and colours</h3>
 <p><b>Topological sort</b> orders tasks so each comes after everything it depends on (a study plan, a build order). Kahn’s algorithm starts from vertices with no incoming arrows and “removes” them one by one. If vertices remain, the graph has a cycle and no order exists.</p>
 ${LABS(LAB('topo', 'Programming study plan', 'topological sort'))}

@@ -1,4 +1,4 @@
-"""KapiTest – uruchamianie programów i testów jednostkowych Pythona (unittest / pytest).
+"""CappyTest – uruchamianie programów i testów jednostkowych Pythona (unittest / pytest).
 
 Ten sam plik działa w przeglądarce (Pyodide, js/engine.js) i w tools/build.js (lokalny python3, tools/pyserver.py).
 Każde wywołanie dostaje pliki projektu jako słownik {nazwa: kod}, zapisuje je w świeżym katalogu i zwraca
