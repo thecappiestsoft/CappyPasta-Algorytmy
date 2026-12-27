@@ -181,6 +181,7 @@ ${P.trace && P.trace.cut ? `<div class="muted" style="font-size:12px">${W.cut}</
       if (P.viewFn !== f) { const F = flowOf(P, f); v.innerHTML = F ? `<div class="ap-flow">${KA.flowSVG(F)}</div>` : ''; P.viewFn = f; }
       v.querySelectorAll('.fb.hl').forEach(x => x.classList.remove('hl'));
       const e = v.querySelector(`.fb[data-node="${CSS.escape(node)}"]`); if (e) { e.classList.add('hl'); scrollInto(v, e); }
+      v.querySelectorAll('.opis li').forEach(x => { if (x.dataset.n === node) x.setAttribute('aria-current', 'step'); else x.removeAttribute('aria-current'); });
     } else {
       const f = fnOf(node) || curFn(P); const st = stepsOf(P, f);
       if (P.viewFn !== f) { v.innerHTML = `<div class="ap-code steps">${st.head ? `<div class="ap-sh">${esc(st.head)}:</div>` : ''}${st.lines.map((l, i) => `<div class="ln" data-ln="${i + 1}">${esc(l)}</div>`).join('')}</div>`; P.viewFn = f; }
@@ -250,7 +251,8 @@ ${P.trace && P.trace.cut ? `<div class="muted" style="font-size:12px">${W.cut}</
       e += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ge ${on ? 'on' : ''}"/>${weighted ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 3}" class="gw">${m[i][j]}</text>` : ''}`;
     }
     const nodes = m.map((_, i) => { const [x, y] = pos(i); const v = vis && (vis[i] === true || vis[i] === 1); return `<g class="gn ${v ? 'vis' : ''} ${cur === i ? 'cur' : ''}"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y + 5}">${names[i] || i}</text>${dist ? `<text x="${x}" y="${y + 32}" class="gd">${dist[i] >= 1000000 ? '∞' : dist[i]}</text>` : ''}</g>`; }).join('');
-    return `<svg class="ap-graph" viewBox="0 0 300 290" width="300" height="290">${e}${nodes}</svg>` + Object.entries(all).filter(([k, x]) => Array.isArray(x.v) && !Array.isArray(x.v[0]) && k !== g.m).map(([k, x]) => `<div class="ap-arr"><div class="ap-an">${esc(k)}</div><div class="cells">${x.v.map((v, i) => `<div class="cell"><b>${v >= 1000000 ? '∞' : esc(show(v))}</b><small>${names[i] || i}</small></div>`).join('')}</div></div>`).join('');
+    const op = G.OPISY ? G.OPISY.graf(m, names, { wagi: weighted, skier: g.directed, vis, dist, cur }) : '';
+    return `<svg class="ap-graph" role="img" aria-label="${esc(op).replace(/"/g, '&quot;')}" viewBox="0 0 300 290" width="300" height="290">${e}${nodes}</svg>` + Object.entries(all).filter(([k, x]) => Array.isArray(x.v) && !Array.isArray(x.v[0]) && k !== g.m).map(([k, x]) => `<div class="ap-arr"><div class="ap-an">${esc(k)}</div><div class="cells">${x.v.map((v, i) => `<div class="cell"><b>${v >= 1000000 ? '∞' : esc(show(v))}</b><small>${names[i] || i}</small></div>`).join('')}</div></div>`).join('');
   }
   function treeView(all, t) {
     const K = all[t.key], Lf = all[t.left], Rt = all[t.right]; const root = all[t.root] ? all[t.root].v : 0; if (!K || !Lf || !Rt) return '';
@@ -261,6 +263,7 @@ ${P.trace && P.trace.cut ? `<div class="muted" style="font-size:12px">${W.cut}</
     const cur = t.cur && all[t.cur] ? all[t.cur].v : null;
     const lines = pts.map(p => [Lf.v[p.i], Rt.v[p.i]].filter(c => P2[c]).map(c => `<line x1="${p.x}" y1="${p.d * 52 + 22}" x2="${P2[c].x}" y2="${P2[c].d * 52 + 22}" class="ge"/>`).join('')).join('');
     const nodes = pts.map(p => `<g class="gn ${cur === p.i ? 'cur' : ''}"><circle cx="${p.x}" cy="${p.d * 52 + 22}" r="16"/><text x="${p.x}" y="${p.d * 52 + 27}">${esc(show(K.v[p.i]))}</text></g>`).join('');
-    return `<svg class="ap-graph" viewBox="0 0 320 ${maxD * 52 + 48}" width="320" height="${maxD * 52 + 48}">${lines}${nodes}</svg>`;
+    const op = G.OPISY ? G.OPISY.drzewo(pts.map(p => p.i), K.v.map(x => show(x)), Lf.v, Rt.v, cur) : '';
+    return `<svg class="ap-graph" role="img" aria-label="${esc(op).replace(/"/g, '&quot;')}" viewBox="0 0 320 ${maxD * 52 + 48}" width="320" height="${maxD * 52 + 48}">${lines}${nodes}</svg>`;
   }
 })(typeof window !== 'undefined' ? window : globalThis);
