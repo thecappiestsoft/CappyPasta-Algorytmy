@@ -5,8 +5,10 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+// kroje pisma trafiają do pliku jako data:, więc działa on bez sieci i bez folderu fonts
+const kroje = c => c.replace(/url\((?:\.\.\/)?(fonts\/[\w.-]+\.woff2)\)/g, (_, f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, f)).toString('base64')})`);
 let html = read('index.html');
-html = html.replace(/<link rel="stylesheet" href="(?!https?:)([^"?]+)(?:\?[^"]*)?">/g, (_, f) => '<style>\n' + read(f) + '\n</style>');
+html = html.replace(/<link rel="stylesheet" href="(?!https?:)([^"?]+)(?:\?[^"]*)?">/g, (_, f) => '<style>\n' + kroje(read(f)) + '\n</style>');
 html = html.replace(/<script src="([^"?]+)(?:\?[^"]*)?"><\/script>/g, (_, f) => '<script>\n' + read(f).replace(/<\/script/gi, '<\\/script') + '\n</script>');
 // laboratorium CappySimGraph wbudowane jako base64 (js/lab.js zamienia je na adres blob:)
 for (const f of ['kapisimgraph', 'kapisimlogic']) if (fs.existsSync(path.join(ROOT, 'lab', f + '.html'))) html = html.replace('</body>', '<script type="text/plain" id="' + f + '-b64">' + fs.readFileSync(path.join(ROOT, 'lab', f + '.html')).toString('base64') + '</script>\n</body>'); // laboratoria (js/lab.js)
