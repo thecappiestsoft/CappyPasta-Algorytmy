@@ -1,7 +1,7 @@
 {
   "name": "cappypasta-algorytmy",
   "productName": "CappyPasta-Algorytmy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Schematy blokowe, pseudokod i animacje algorytmów krok po kroku. Kod w C++, C#, Javie lub Pythonie. 689 zadań pod INF.04. Za darmo, bez logowania.",
   "main": "main.js",
